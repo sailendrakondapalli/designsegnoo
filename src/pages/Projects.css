@@ -1,0 +1,121 @@
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 4rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.75rem 2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background-color: transparent;
+  border: 2px solid var(--color-secondary);
+  color: var(--color-secondary);
+  transition: var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.projects-grid-page {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+}
+
+.project-card-page {
+  display: block;
+  transition: var(--transition);
+}
+
+.project-card-page:hover {
+  transform: translateY(-10px);
+}
+
+.project-image-page {
+  position: relative;
+  overflow: hidden;
+  height: 450px;
+  margin-bottom: 1.5rem;
+}
+
+.project-image-page img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.project-card-page:hover .project-image-page img {
+  transform: scale(1.05);
+}
+
+.project-overlay-page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.8));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.project-card-page:hover .project-overlay-page {
+  opacity: 1;
+}
+
+.project-category-page {
+  color: var(--color-white);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+.view-project {
+  color: var(--color-white);
+  font-size: 1rem;
+  font-weight: 500;
+  align-self: flex-end;
+}
+
+.project-info-page h3 {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.project-location-page {
+  color: var(--color-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.project-year {
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .projects-grid-page {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .project-image-page {
+    height: 350px;
+  }
+}
